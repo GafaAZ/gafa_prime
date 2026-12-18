@@ -3,6 +3,11 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#111318">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="GAFA PRIME">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon-192.png">
 <title>GAFA PRIME — POWER</title>
 <style>
 :root{color-scheme:dark;--bg:#111318;--panel:#1b1f27;--line:#303744;--muted:#9ba5b5;--text:#f4f6fa;--accent:#b8f36b}
@@ -10,7 +15,7 @@
 main{max-width:680px;margin:auto;padding:22px 16px 48px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}.brand{font-weight:900;letter-spacing:1.5px}.tag{color:var(--muted);font-size:12px}
 h1{font-size:30px;margin:0 0 6px}h2{font-size:20px;margin:0}.sub{color:var(--muted);margin:0 0 20px}
 .levels{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:18px 0 22px}.level{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 3px;text-align:center;font-size:10px;color:var(--muted)}.level strong{display:block;color:var(--text);font-size:11px;margin-bottom:5px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}.cardhead{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:12px}.muted{color:var(--muted);font-size:13px}.criterion{padding:12px 0;border-top:1px solid var(--line)}.criterion:first-of-type{border-top:0}.criterion p{margin:0 0 10px;line-height:1.4}.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.day{border:1px solid var(--line);border-radius:8px;min-height:34px;background:#141820;color:var(--muted);font-size:12px}.day.done{background:var(--accent);border-color:var(--accent);color:#17200c;font-weight:800}.btn{background:var(--accent);color:#17200c;border:0;border-radius:11px;padding:12px 15px;font-weight:800;font-size:14px}.secondary{background:transparent;color:var(--text);border:1px solid var(--line)}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.weight{display:flex;gap:8px}.weight input{min-width:0;flex:1;background:#12161d;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:16px}.hidden{display:none}.note{font-size:12px;color:var(--muted);line-height:1.5}footer{margin-top:24px;color:var(--muted);font-size:12px;text-align:center}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}.cardhead{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:12px}.muted{color:var(--muted);font-size:13px}.criterion{padding:12px 0;border-top:1px solid var(--line)}.criterion p{margin:0 0 10px;line-height:1.4}.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.day{border:1px solid var(--line);border-radius:8px;min-height:34px;background:#141820;color:var(--muted);font-size:12px}.day.done{background:var(--accent);border-color:var(--accent);color:#17200c;font-weight:800}.btn{background:var(--accent);color:#17200c;border:0;border-radius:11px;padding:12px 15px;font-weight:800;font-size:14px}.secondary{background:transparent;color:var(--text);border:1px solid var(--line)}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.weight{display:flex;gap:8px}.weight input{min-width:0;flex:1;background:#12161d;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:16px}.hidden{display:none}.note{font-size:12px;color:var(--muted);line-height:1.5}footer{margin-top:24px;color:var(--muted);font-size:12px;text-align:center}
 </style></head>
 <body><main>
 <div class="top"><div class="brand">GAFA PRIME</div><div class="tag">YOUR LIFE SYSTEM</div></div>
@@ -71,4 +76,5 @@ document.querySelectorAll("[data-done]").forEach(b=>b.onclick=()=>{let i=b.datas
 document.getElementById("saveWeight").onclick=()=>{let v=Number(document.getElementById("weightInput").value);if(v>0&&v<300){state.weights.push(v);document.getElementById("weightInput").value="";save()}};
 document.getElementById("reset").onclick=()=>{if(confirm("Точно удалить весь прогресс POWER на этом устройстве?")){state={checks:{},weights:[]};save()}};
 render();
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}
 </script></body></html>
