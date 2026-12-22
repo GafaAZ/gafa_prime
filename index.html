@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10130f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="GAFA">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<title>GAFA</title>
+<style>
+:root{color-scheme:dark;--bg:#10130f;--panel:#191e18;--panel2:#20271e;--line:#303a2d;--muted:#a0aa99;--text:#f4f7f0;--accent:#c5f36b;--accent2:#8fbd42;--danger:#ff7777}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#202a1b 0,#10130f 48%);color:var(--text);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+button,input,select{font:inherit}button{cursor:pointer}
+main{max-width:760px;margin:auto;padding:calc(18px + env(safe-area-inset-top)) 16px calc(38px + env(safe-area-inset-bottom))}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}.brand{font-weight:950;letter-spacing:2px;font-size:15px}.brand span{color:var(--accent)}.eyebrow{font-size:10px;letter-spacing:1.6px;color:var(--muted)}
+h1{font-size:30px;letter-spacing:-.8px;margin:0 0 6px}h2{font-size:19px;margin:0}h3{font-size:15px;margin:0 0 8px}.sub{color:var(--muted);margin:0 0 18px;line-height:1.45}
+.hero{padding:20px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,#222c1c,#171d16 65%);margin-bottom:14px}
+.hero-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.hero-mark{font-size:12px;color:var(--accent);font-weight:800;letter-spacing:1px}
+.big-level{font-size:28px;font-weight:900;letter-spacing:-.8px;margin-top:8px}.small-muted{font-size:12px;color:var(--muted)}
+.bar{height:7px;border-radius:20px;background:#30382d;overflow:hidden;margin-top:13px}.bar>i{display:block;height:100%;background:var(--accent);width:0;border-radius:20px;transition:width .2s}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.sphere{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:15px;min-height:138px;text-align:left;color:var(--text);width:100%;display:flex;flex-direction:column;justify-content:space-between}
+.sphere:active,.navbtn:active,.btn:active{transform:scale(.985)}.sphere-top{display:flex;justify-content:space-between;align-items:center}.symbol{font-size:20px}.sphere-name{font-weight:900;font-size:17px;letter-spacing:.5px;margin-top:14px}.sphere-desc{font-size:11px;color:var(--muted);margin-top:4px;line-height:1.35}.sphere-level{font-size:11px;color:var(--accent);margin-top:12px;font-weight:800}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:16px;margin:12px 0}.card-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}.pill{font-size:10px;border:1px solid var(--line);border-radius:20px;padding:5px 8px;color:var(--muted);white-space:nowrap}.pill.ok{border-color:#657f3f;color:var(--accent)}
+.levels{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:12px 0 18px}.level{background:#121710;border:1px solid var(--line);border-radius:10px;padding:9px 2px;text-align:center;color:var(--muted);font-size:9px}.level strong{display:block;color:var(--text);font-size:10px;margin-bottom:4px}.level.active{border-color:var(--accent);background:#26331d;color:var(--accent)}
+.progressline{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin:6px 0}
+.criterion{border-top:1px solid var(--line);padding:12px 0}.criterion:first-child{border-top:0}.criterion label{display:flex;gap:10px;align-items:flex-start;line-height:1.42;cursor:pointer}.criterion input[type=checkbox]{width:19px;height:19px;accent-color:var(--accent);flex:none;margin:0;transform:translateY(1px)}.criterion.done .criterion-text{color:#87917e;text-decoration:line-through}
+.level-group{margin:16px 0}.level-group h3{display:flex;justify-content:space-between;align-items:center;color:var(--accent);font-size:12px;letter-spacing:.5px}.level-group h3 span{color:var(--muted);font-weight:500;letter-spacing:0}
+.btn{border:0;border-radius:12px;background:var(--accent);color:#182010;font-weight:850;padding:12px 15px}.btn.secondary{background:transparent;color:var(--text);border:1px solid var(--line)}.btn.danger{background:#3a2020;color:#ffaaaa;border:1px solid #663535}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.back{background:none;border:0;color:var(--accent);padding:0;margin:0 0 18px;font-weight:800}.hidden{display:none!important}
+.field{display:flex;flex-direction:column;gap:6px;margin:10px 0}.field label{font-size:12px;color:var(--muted)}.field input,.field select{background:#11160f;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:12px;width:100%;min-width:0}
+.metric-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.metric{background:#121710;border:1px solid var(--line);border-radius:13px;padding:12px}.metric b{display:block;font-size:20px;margin-top:5px}.metric small{color:var(--muted)}
+.note{font-size:11px;color:var(--muted);line-height:1.5}.tabs{display:flex;gap:8px;overflow:auto;padding-bottom:4px;margin:12px 0}.navbtn{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:20px;padding:9px 13px;white-space:nowrap;font-size:12px}.navbtn.active{border-color:var(--accent);color:var(--accent)}
+canvas{width:100%;height:160px;background:#121710;border:1px solid var(--line);border-radius:12px;margin-top:8px}
+.footer{margin:26px 0 8px;text-align:center;color:#707b6a;font-size:10px;letter-spacing:1px}
+@media(min-width:600px){.grid{grid-template-columns:repeat(4,1fr)}.sphere{min-height:155px}}
+</style>
+</head>
+<body><main>
+<header><div class="brand">GAFA</div><div class="eyebrow">YOUR LIFE SYSTEM</div></header>
+<section id="home">
+  <div class="hero">
+    <div class="hero-top"><div><div class="eyebrow">ЕДИНАЯ СИСТЕМА ПРОГРЕССА</div><div class="big-level" id="overallLevel">ТВОЙ ПУТЬ</div><div class="small-muted" id="overallText">4 сферы · 5 уровней · одна траектория</div></div><div class="hero-mark">GAFA</div></div>
+    <div class="bar"><i id="overallBar"></i></div>
+    <div class="progressline"><span>Выполнение критериев</span><b id="overallProgress">0%</b></div>
+  </div>
+  <div class="grid" id="sphereGrid"></div>
+  <div class="card">
+    <div class="card-head"><h2>Быстрые действия</h2><span class="pill">ЛОКАЛЬНО</span></div>
+    <div class="actions"><button class="btn secondary" id="exportBtn">Экспорт прогресса</button><button class="btn secondary" id="importBtn">Импорт копии</button><button class="btn danger" id="resetBtn">Сбросить всё</button></div>
+    <input id="importFile" type="file" accept="application/json" class="hidden">
+    <p class="note">Прогресс хранится на этом устройстве. Экспортируй резервную копию перед переносом на другой телефон или очисткой данных браузера.</p>
+  </div>
+</section>
+<section id="sphereView" class="hidden">
+  <button class="back" id="backBtn">← ГЛАВНАЯ</button>
+  <div class="eyebrow" id="sphereEyebrow">СФЕРА</div><h1 id="sphereTitle">FAITH</h1><p class="sub" id="sphereSubtitle"></p>
+  <div class="levels" id="levelStrip"></div>
+  <div class="card">
+    <div class="card-head"><div><div class="eyebrow">ТЕКУЩИЙ УРОВЕНЬ</div><h2 id="sphereLevel">NORMIS</h2></div><span class="pill" id="sphereStatus">В ПРОЦЕССЕ</span></div>
+    <div class="progressline"><span id="sphereProgressLabel">Критерии текущего уровня</span><b id="sphereProgress">0/0</b></div><div class="bar"><i id="sphereBar"></i></div>
+  </div>
+  <div id="sphereContent"></div>
+</section>
+<div class="footer">GAFA · ONE STRAIGHT LINE</div>
+</main>
+<script>
+const LEVELS=["NORMIS","BASE","BERSERK","MASTER","GAFA"];
+const sphereMeta={
+ FAITH:{icon:"✦",subtitle:"Вера · знания · поклонение · нравственность · помощь"},
+ POWER:{icon:"◈",subtitle:"Физическое развитие · тело · сила · восстановление"},
+ MONEY:{icon:"＄",subtitle:"Доход · капитал · независимость · защита"},
+ SHARM:{icon:"✧",subtitle:"Характер · общение · интеллект · внешний образ"}
+};
+const faith=[
+["Знает основы вероубеждения и столпы ислама.","Знает основы омовения и гусля.","Знает основные условия и правила намаза.","Знает базовые положения халяль и харам.","Начинает выполнять обязательные молитвы.","Понимает важность честности, терпения и уважения."],
+["Выполняет все пять обязательных молитв; пропущенные не оставляет без восполнения.","Знает практические правила очищения, омовения, гусля и намаза.","Знает основы поста Рамадана, закята и садака.","Понимает повседневные вопросы халяль и харам.","Регулярно читает Коран.","Стремится к честности, терпению, уважению родителей и людей, держит обещания.","Начинает регулярно давать садака и помогать другим."],
+["Стабильно совершает все пять молитв в установленное время.","Понимает смысл того, что читает в намазе.","Регулярно изучает Коран, тафсир, хадисы и фикх.","Углубляет акыду и понимание религиозной практики.","Соблюдает обязательный пост.","Регулярно совершает дополнительные виды поклонения.","Сохраняет честность и терпение в трудных обстоятельствах.","Регулярно помогает людям и даёт садака."],
+["Обладает уверенными практическими знаниями для разных жизненных ситуаций.","Систематически изучает тафсир, хадисы, фикх, акыду и таджвид.","Может объяснять убеждения, отличать надёжные знания от сомнительных и исправлять свои ошибки.","Стабильно и осознанно выполняет поклонение и дополнительные практики.","Проявляет честность, терпение, справедливость и доброту.","Регулярно помогает людям и даёт садака."],
+["Ислам является основой жизни.","Стабильно и осознанно соблюдает обязательные предписания.","Сохраняет поклонение в разных обстоятельствах.","Постоянно углубляет знания и учится всю жизнь.","Уверенно объясняет ислам без высокомерия и знает границы собственных знаний.","Проявляет исламский нрав: честность, терпение, справедливость и милосердие.","Постоянно помогает людям и приносит пользу."]
+];
+const sharm=[
+[
+"Самостоятельно высказывает своё мнение в разговоре.","Замечает собственное волнение.","Вежливо и уважительно общается с людьми.","Различает справедливое и несправедливое отношение.",
+"Выслушивает собеседника и отвечает по теме, выражает простые мысли.","Может самостоятельно познакомиться и представиться.","Обладает базовыми знаниями об окружающем мире и интересуется новым.","Может представить себя или рассказать знакомую тему небольшой группе.","Может объяснить, чего хочет, и выслушать другую сторону.","Носит чистую одежду, соблюдает базовую гигиену, выглядит опрятно.","Следит за осанкой и говорит разборчиво.","Понимает основы халяльных отношений и уважительного отношения к женщине."
+],
+[
+"Сам начинает разговор с незнакомым человеком.","Остаётся спокойным в обычных разговорах.","Отвечает доброжелательностью тем, кто хорошо к нему относится.","Не обманывает людей и не использует их ради собственной выгоды.",
+"Поддерживает разговор, не перебивает и говорит понятно.","Свободно общается с незнакомыми людьми.","Разбирается в основных общественных и жизненных вопросах, имеет несколько устойчивых интересов.","Может провести подготовленное выступление перед 10–20 людьми.","Самостоятельно договаривается в повседневных ситуациях.","Одежда хорошо сидит, регулярно ухаживает за собой, поддерживает аккуратную причёску.","Держится уверенно, сохраняет естественный зрительный контакт.","Понимает, какую супругу хочет видеть рядом и какие обязанности несёт муж."
+],
+[
+"Может обратиться к человеку с более высоким статусом и спокойно поддержать разговор.","Не теряет самообладания в конфликте.","Помогает близким, не требуя немедленной отдачи.","Не применяет двойные стандарты: одинаково оценивает одинаковые поступки.",
+"Умеет интересно рассказывать истории и задавать содержательные вопросы.","Уверенно чувствует себя в разных компаниях и социальных ситуациях.","Обладает широким кругозором и глубокими знаниями в нескольких областях.","Уверенно выступает перед 20–50 людьми и отвечает на вопросы.","Уверенно отстаивает свои интересы и подкрепляет позицию аргументами.","Имеет сформированный стиль, гармонично сочетает одежду и аксессуары.","Контролирует движения, жесты и мимику, уверенно двигается.","Может обсуждать намерения, ценности и ожидания от будущей семьи в рамках исламских границ."
+],
+[
+"Спокойно отстаивает свою позицию, даже если несколько человек не согласны.","Сохраняет самообладание под давлением и провокациями.","Поддерживает людей, но умеет отказывать и не позволяет пользоваться своей добротой.","Признаёт собственную неправоту и исправляет последствия ошибок.",
+"Объясняет одну тему разным людям с учётом их интересов и уровня понимания.","Взаимодействует с людьми разного возраста, статуса и культуры, поддерживает долгосрочные связи.","Самостоятельно изучает сложные темы, анализирует информацию и понятно объясняет изученное.","Выступает перед 50–100 людьми, удерживает внимание и импровизирует.","Проводит сложные переговоры, разрешает разногласия и находит взаимоприемлемые решения.","Имеет качественный гардероб, грамотно сочетает цвета, фасоны и материалы, собирает образы под разные ситуации.","Осознанно использует голос, темп речи и язык тела в разных ситуациях.","Готов к браку, понимает финансовую, эмоциональную и бытовую ответственность, умеет разрешать разногласия."
+],
+[
+"Не теряет уверенности при общении с любым человеком независимо от статуса, авторитета или количества собеседников.","Сохраняет ясное мышление и самообладание в очень трудных обстоятельствах.","Отвечает добром на добро, сохраняет достоинство и справедливость, не проявляет доброту там, где ею злоупотребляют.","Принимает справедливые решения, даже когда это лично невыгодно.",
+"Умеет вести содержательный разговор на разные темы, интересно рассказывать и внимательно слушать, не перетягивая внимание на себя.","Уверенно ориентируется в социальной среде, умеет объединять людей и создавать крепкие связи.","Имеет широкий кругозор, экспертные знания в выбранных областях и способен самостоятельно освоить новую тему.","Уверенно выступает перед аудиторией 100+ человек, объясняет сложные идеи и отвечает на неожиданные вопросы.","Ведёт переговоры высокого уровня, понимает интересы сторон и добивается стратегически выгодных решений без манипуляций.","Имеет узнаваемый индивидуальный стиль, высокий уровень ухода и уместный безупречный внешний вид в любой обстановке.","Обладает естественной, уверенной и выразительной физической подачей без искусственности и напряжения.","Способен быть надёжным мужем, создавать здоровую семью, заботиться о супруге и детях, сохранять верность и уважение."
+]
+];
+const moneyRows=[
+{name:"Чистый личный доход / месяц",unit:"USD",values:[500,2000,5000,20000,100000],type:"number"},
+{name:"Резерв",unit:"месяцев личных расходов",values:[1,3,6,12,24],type:"number"},
+{name:"Доля дохода в капитал",unit:"%",values:[10,20,30,40,50],type:"number"},
+{name:"Долги и обязательства",unit:"условие",values:["Нет процентных долгов и просрочек","Нет процентных долгов и просрочек","Нет процентных долгов и просрочек","Нет процентных долгов и просрочек","Нет процентных долгов и просрочек"],type:"boolean"},
+{name:"Независимые источники дохода",unit:"источников",values:[1,2,3,4,5],type:"number"},
+{name:"Чистый капитал",unit:"USD",values:[1000,10000,50000,250000,1000000],type:"number"},
+{name:"Финансовая грамотность",unit:"уровень",values:["Понимает доходы, расходы, бюджет, долги и накопления","Планирует бюджет, ведёт учёт, формирует резерв, понимает налоги","Понимает инвестиции, доходность, инфляцию, риск и диверсификацию","Анализирует бизнесы и активы, управляет портфелем и налоговой нагрузкой","Самостоятельно управляет капиталом и строит стратегию его сохранения и роста"],type:"select"},
+{name:"Защита капитала",unit:"уровень",values:["Надёжные пароли, 2FA, не передаёт доступы","Хранит документы, проверяет контрагентов, распознаёт очевидные мошеннические схемы","Диверсифицирует средства и понимает риски хранения и инвестирования","Законно структурирует бизнес и собственность, учитывает налоговые и правовые риски","Комплексная законная стратегия защиты капитала, приватности и наследования"],type:"select"},
+{name:"Добровольная благотворительность",unit:"%",values:[1,2,3,5,10],type:"number"}
+];
+const powerCriteria=[
+{level:0,name:"Питание: рассчитать калории и белок",kind:"done"},
+{level:0,name:"Питание: составить понятную структуру рациона",kind:"done"},
+{level:0,name:"Сон: установить график на 7–9 часов",kind:"days"},
+{level:0,name:"Дисциплина: 14 дней без никотина, алкоголя, энергетиков и наркотиков",kind:"days"},
+{level:0,name:"Масса: достичь 85 кг",kind:"weight",weight:85},
+{level:1,name:"Питание: 14 дней выполнять норму калорий и белка",kind:"days"},
+{level:1,name:"Питание: обеспечить полноценный рацион",kind:"done"},
+{level:1,name:"Сон: следующие 14 дней соблюдать график",kind:"days"},
+{level:1,name:"Дисциплина: продолжать полный отказ от вредных привычек",kind:"days"},
+{level:1,name:"Масса: достичь 90 кг",kind:"weight",weight:90},
+{level:2,name:"Питание: самостоятельно корректировать калорийность по динамике веса",kind:"done"},
+{level:2,name:"Питание: поддерживать полноценный рацион без внешнего контроля",kind:"days"},
+{level:2,name:"Сон: 14 дней сохранять режим при изменении расписания",kind:"days"},
+{level:2,name:"Дисциплина: сохранять отказ от вредных привычек",kind:"days"},
+{level:2,name:"Масса: достичь 95 кг",kind:"weight",weight:95},
+{level:3,name:"Питание: выстроить устойчивую систему питания",kind:"days"},
+{level:3,name:"Сон: 14 дней поддерживать стабильный режим и восстановление",kind:"days"},
+{level:3,name:"Дисциплина: сохранять отказ от вредных привычек",kind:"days"},
+{level:3,name:"Масса: достичь 100 кг с хорошим составом тела",kind:"weight",weight:100}
+];
+let state={checks:{},money:{},power:{weights:[],bench:[]},version:1};
+try{const old=JSON.parse(localStorage.getItem("gafa-prime-v1"));if(old&&old.version===1)state=old}catch(e){}
+let activeSphere=null;
+function save(){localStorage.setItem("gafa-prime-v1",JSON.stringify(state));renderHome();if(activeSphere)renderSphere(activeSphere)}
+function getChecks(key){return state.checks[key]||false}
+function setCheck(key,val){state.checks[key]=val;save()}
+function levelForChecklist(prefix,data){let level=-1;for(let i=0;i<5;i++){if(data[i].every((_,j)=>getChecks(prefix+"-"+i+"-"+j)))level=i;else break}return level}
+function powerQuestDone(i,c){
+ if(c.kind==="weight")return state.power.weights.some(x=>x>=c.weight);
+ if(c.kind==="days")return (state.checks["power_days_"+i]||[]).length>=14;
+ return !!state.checks["power_done_"+i];
+}
+function powerLevel(){
+ let lv=0;
+ for(let l=0;l<4;l++){
+  const rows=powerCriteria.map((c,i)=>({c,i})).filter(x=>x.c.level===l);
+  if(rows.every(x=>powerQuestDone(x.i,x.c)))lv=l+1;else break;
+ }
+ return Math.min(lv,4);
+}
+function sphereLevel(id){
+ if(id==="FAITH")return levelForChecklist("faith",faith);
+ if(id==="SHARM")return levelForChecklist("sharm",sharm);
+ if(id==="POWER")return powerLevel();
+ if(id==="MONEY"){
+  let lv=-1;
+  for(let l=0;l<5;l++){
+   let ok=moneyRows.every((r,i)=>{
+    const v=state.money[i];
+    if(r.type==="number")return Number(v||0)>=r.values[l];
+    if(r.type==="boolean")return !!v;
+    return Number(v??-1)>=l;
+   });
+   if(ok)lv=l;else break;
+  }return lv;
+ }
+ return -1;
+}
+function levelName(n){return n<0?"НЕ НАСТРОЕН":LEVELS[Math.min(n,4)]}
+function spherePct(id){
+ if(id==="FAITH"||id==="SHARM"){
+  const data=id==="FAITH"?faith:sharm,prefix=id.toLowerCase();let total=0,done=0;
+  data.forEach((arr,l)=>arr.forEach((_,j)=>{total++;if(getChecks(prefix+"-"+l+"-"+j))done++}));
+  return total?Math.round(done/total*100):0;
+ }
+ if(id==="MONEY"){
+  let total=moneyRows.length*5,done=0;
+  moneyRows.forEach((r,i)=>{for(let l=0;l<5;l++){let v=state.money[i];let ok=r.type==="number"?Number(v||0)>=r.values[l]:r.type==="boolean"?!!v:Number(v??-1)>=l;if(ok)done++}});
+  return Math.round(done/total*100);
+ }
+ const done=powerCriteria.filter((c,i)=>powerQuestDone(i,c)).length;return Math.round(done/powerCriteria.length*100);
+}
+function overall(){
+ const ids=["FAITH","POWER","MONEY","SHARM"],levels=ids.map(sphereLevel);
+ if(levels.some(x=>x<0))return {name:"ПЕРВЫЙ ШАГ",pct:Math.round(ids.reduce((a,id)=>a+spherePct(id),0)/4),levels};
+ let lv=Math.min(...levels);return {name:LEVELS[lv],pct:Math.round(ids.reduce((a,id)=>a+spherePct(id),0)/4),levels};
+}
+function renderHome(){
+ const o=overall();document.getElementById("overallLevel").textContent=o.name;document.getElementById("overallText").textContent=o.levels.some(x=>x<0)?"Общий уровень поднимется, когда вырастет самая слабая сфера":"Общий уровень = самая низкая сфера · прогресс всех четырёх сфер";
+ document.getElementById("overallProgress").textContent=o.pct+"%";document.getElementById("overallBar").style.width=o.pct+"%";
+ document.getElementById("sphereGrid").innerHTML=["FAITH","POWER","MONEY","SHARM"].map((id,i)=>`<button class="sphere" data-sphere="${id}"><div><div class="sphere-top"><span class="symbol">${sphereMeta[id].icon}</span><span class="pill">${spherePct(id)}%</span></div><div class="sphere-name">${id}</div><div class="sphere-desc">${sphereMeta[id].subtitle}</div></div><div class="sphere-level">${levelName(sphereLevel(id))}</div></button>`).join("");
+ document.querySelectorAll("[data-sphere]").forEach(b=>b.onclick=()=>openSphere(b.dataset.sphere));
+}
+function openSphere(id){activeSphere=id;document.getElementById("home").classList.add("hidden");document.getElementById("sphereView").classList.remove("hidden");renderSphere(id);window.scrollTo(0,0)}
+function renderSphere(id){
+ const m=sphereMeta[id],lv=sphereLevel(id);document.getElementById("sphereEyebrow").textContent="GAFA / "+id;document.getElementById("sphereTitle").textContent=id;document.getElementById("sphereSubtitle").textContent=m.subtitle;
+ document.getElementById("levelStrip").innerHTML=LEVELS.map((n,i)=>`<div class="level ${lv>=i?'active':''}"><strong>${i+1}</strong>${n}</div>`).join("");
+ document.getElementById("sphereLevel").textContent=levelName(lv);document.getElementById("sphereStatus").textContent=id==="POWER"?"ТРЕКЕРЫ":lv===4?"МАКСИМУМ":lv<0?"ЕСТЬ НЕЗАКРЫТЫЕ УСЛОВИЯ":"ПРОГРЕСС";
+ const pct=spherePct(id);document.getElementById("sphereProgress").textContent=pct+"%";document.getElementById("sphereBar").style.width=pct+"%";
+ let html="";
+ if(id==="FAITH"||id==="SHARM"){
+  const data=id==="FAITH"?faith:sharm,prefix=id.toLowerCase();
+  data.forEach((arr,l)=>{let count=arr.filter((_,j)=>getChecks(prefix+"-"+l+"-"+j)).length;html+=`<div class="card level-group"><h3>${LEVELS[l]} <span>${count}/${arr.length}</span></h3>${arr.map((t,j)=>{let key=prefix+"-"+l+"-"+j,checked=getChecks(key);return `<div class="criterion ${checked?'done':''}"><label><input type="checkbox" data-check="${key}" ${checked?'checked':''}><span class="criterion-text">${t}</span></label></div>`}).join("")}</div>`});
+ }else if(id==="MONEY"){
+  html+=`<div class="card"><div class="card-head"><h2>Финансовые показатели</h2><span class="pill">USD · NET</span></div><p class="note">Введи текущие значения. Уровень определяется по самому слабому из девяти направлений. Добровольная благотворительность отдельно от обязательного закята.</p>`;
+  moneyRows.forEach((r,i)=>{let val=state.money[i]??(r.type==="boolean"?false:r.type==="select"?-1:"");html+=`<div class="criterion"><div class="card-head"><div><b>${r.name}</b><div class="small-muted">${r.unit}</div></div><span class="pill">${r.type==="number"?"ЧИСЛО":r.type==="boolean"?"ДА / НЕТ":"УРОВЕНЬ"}</span></div>`;
+   if(r.type==="number")html+=`<div class="field"><input type="number" step="any" data-money="${i}" value="${val}" placeholder="Текущее значение"></div><div class="note">Пороги: ${r.values.map((v,l)=>LEVELS[l]+": "+v).join(" · ")}</div>`;
+   else if(r.type==="boolean")html+=`<label class="criterion"><input type="checkbox" data-moneybool="${i}" ${val?'checked':''}> Нет процентных долгов, просрочек и займов ради поддержания образа жизни</label>`;
+   else html+=`<div class="field"><select data-money="${i}"><option value="-1">Выбери достигнутый уровень</option>${LEVELS.map((n,l)=>`<option value="${l}" ${Number(val)===l?'selected':''}>${n} — ${r.values[l]}</option>`).join("")}</select></div>`;
+   html+="</div>";
+  });html+=`</div><div class="card"><h3>Распределение чистого личного дохода</h3><div class="note">NORMIS: 10% капитал / 1% благотворительность / 89% личная жизнь<br>BASE: 20% / 2% / 78%<br>BERSERK: 30% / 3% / 67%<br>MASTER: 40% / 5% / 55%<br>GAFA: 50% / 10% / 40%</div></div>`;
+ }else if(id==="POWER"){
+  html+=`<div class="card"><div class="card-head"><h2>Контроль тела и силы</h2><span class="pill">ЛИЧНЫЕ ДАННЫЕ</span></div><div class="metric-grid"><div class="metric"><small>ЦЕЛЬ МАССЫ</small><b>100 кг</b></div><div class="metric"><small>СИЛОВОЙ МАРКЕР</small><b>Жим лёжа</b></div></div>
+  <div class="field"><label>Вес тела, кг</label><input type="number" step="0.1" id="powerWeight" placeholder="Например, 81.2"></div><button class="btn" id="savePowerWeight">Сохранить вес</button>
+  <div class="field"><label>Жим лёжа, кг (рабочий вес или подтверждённый максимум — указывай одинаковый тип записи)</label><input type="number" step="0.5" id="powerBench" placeholder="Например, 80"></div><button class="btn" id="savePowerBench">Сохранить жим</button>
+  <div class="progressline"><span>Последний вес</span><b>${state.power.weights.length?state.power.weights.at(-1)+" кг":"—"}</b></div><canvas id="weightChart" width="640" height="180"></canvas><div class="note">График массы тела</div>
+  <canvas id="benchChart" width="640" height="180"></canvas><div class="note">График жима лёжа</div></div>
+  <div class="card"><div class="card-head"><h2>Квесты POWER</h2><span class="pill">${levelName(lv)}</span></div><p class="note">Выполняй условия текущего уровня. Для заданий на 14 дней отмечай каждый день отдельно; следующий уровень откроется после выполнения всех условий текущего.</p>${lv<4?powerCriteria.map((c,i)=>{if(c.level!==lv)return "";let ok=powerQuestDone(i,c),html=`<div class="criterion ${ok?'done':''}"><div class="criterion-text">${c.name}</div>`;if(c.kind==="days"){let arr=state.checks["power_days_"+i]||[];html+=`<div class="days" style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:10px">${Array.from({length:14},(_,d)=>`<button class="day ${arr.includes(d)?'done':''}" data-power-day="${i}" data-day="${d}" style="border:1px solid var(--line);border-radius:8px;min-height:34px;background:${arr.includes(d)?'var(--accent)':'#121710'};color:${arr.includes(d)?'#182010':'var(--muted)'}">${d+1}</button>`).join("")}</div><div class="note" style="margin-top:7px">${arr.length}/14 дней</div>`}else if(c.kind==="weight"){let latest=state.power.weights.length?state.power.weights.at(-1):"—";html+=`<div class="note" style="margin-top:7px">Последний зафиксированный вес: ${latest} кг · цель ${c.weight} кг</div>`}else{html+=`<div class="actions"><button class="btn ${ok?'secondary':''}" data-power-done="${i}">${ok?'Выполнено':'Отметить выполненным'}</button></div>`}return html+"</div>"}).join(""):`<div class="criterion">Все условия POWER выполнены. Достигнут максимальный уровень GAFA.</div>`}</div>`;
+ }
+ document.getElementById("sphereContent").innerHTML=html;
+ document.querySelectorAll("[data-check]").forEach(el=>el.onchange=()=>setCheck(el.dataset.check,el.checked));
+ document.querySelectorAll("[data-money]").forEach(el=>el.onchange=()=>{state.money[el.dataset.money]=el.value===""?-1:Number(el.value);save()});
+ document.querySelectorAll("[data-moneybool]").forEach(el=>el.onchange=()=>{state.money[el.dataset.moneybool]=el.checked;save()});
+ if(id==="POWER"){
+  document.querySelectorAll("[data-power-done]").forEach(el=>el.onclick=()=>{const i=Number(el.dataset.powerDone);state.checks["power_done_"+i]=!state.checks["power_done_"+i];save()});
+  document.querySelectorAll("[data-power-day]").forEach(el=>el.onclick=()=>{const i=Number(el.dataset.powerDay),d=Number(el.dataset.day),key="power_days_"+i;let a=state.checks[key]||[];if(a.includes(d))a=a.filter(x=>x!==d);else if(d===a.length)a.push(d);else return;state.checks[key]=a;save()});
+  document.getElementById("savePowerWeight").onclick=()=>{let v=Number(document.getElementById("powerWeight").value);if(v>0&&v<300){state.power.weights.push(v);save()}};
+  document.getElementById("savePowerBench").onclick=()=>{let v=Number(document.getElementById("powerBench").value);if(v>0&&v<500){state.power.bench.push(v);save()}};
+  drawChart("weightChart",state.power.weights,"кг");drawChart("benchChart",state.power.bench,"кг");
+ }
+}
+function drawChart(id,arr,label){const c=document.getElementById(id);if(!c)return;const ctx=c.getContext("2d"),w=c.width,h=c.height;ctx.clearRect(0,0,w,h);ctx.strokeStyle="#394334";ctx.lineWidth=1;for(let i=1;i<4;i++){ctx.beginPath();ctx.moveTo(20,h*i/4);ctx.lineTo(w-15,h*i/4);ctx.stroke()}if(!arr.length){ctx.fillStyle="#a0aa99";ctx.font="16px sans-serif";ctx.fillText("Пока нет записей",24,35);return}let min=Math.min(...arr),max=Math.max(...arr);if(max===min){min-=1;max+=1}ctx.strokeStyle="#c5f36b";ctx.lineWidth=3;ctx.beginPath();arr.forEach((v,i)=>{let x=25+(w-50)*(arr.length===1?.5:i/(arr.length-1)),y=h-20-(v-min)/(max-min)*(h-45);if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)});ctx.stroke();arr.forEach((v,i)=>{let x=25+(w-50)*(arr.length===1?.5:i/(arr.length-1)),y=h-20-(v-min)/(max-min)*(h-45);ctx.fillStyle="#c5f36b";ctx.beginPath();ctx.arc(x,y,4,0,Math.PI*2);ctx.fill()});ctx.fillStyle="#a0aa99";ctx.font="12px sans-serif";ctx.fillText(max+" "+label,22,15);ctx.fillText(min+" "+label,22,h-4)}
+document.getElementById("backBtn").onclick=()=>{activeSphere=null;document.getElementById("sphereView").classList.add("hidden");document.getElementById("home").classList.remove("hidden");renderHome();window.scrollTo(0,0)};
+document.getElementById("exportBtn").onclick=()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="GAFA_backup.json";a.click();URL.revokeObjectURL(a.href)};
+document.getElementById("importBtn").onclick=()=>document.getElementById("importFile").click();
+document.getElementById("importFile").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(d.version!==1)throw Error();state=d;save();alert("Резервная копия восстановлена.")}catch(_){alert("Не удалось прочитать файл резервной копии.")}e.target.value=""};
+document.getElementById("resetBtn").onclick=()=>{if(confirm("Удалить весь прогресс GAFA на этом устройстве? Сначала экспортируй резервную копию.")){state={checks:{},money:{},power:{weights:[],bench:[]},version:1};save()}};
+renderHome();
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}
+</script></body></html>
